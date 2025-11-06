@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Unban WhatsApp — Appeal Form</title>
+<style>
+  body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: #0a0a0e;
+    color: #e8f0ff;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 16px;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 420px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+  }
+  h2 {
+    text-align: center;
+    margin-top: 0;
+    font-size: 22px;
+  }
+  label {
+    font-size: 13px;
+    color: #a0aab8;
+    display: block;
+    margin-top: 14px;
+  }
+  input, select, textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    color: #e8f0ff;
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 14px;
+    margin-top: 6px;
+    outline: none;
+  }
+  button {
+    width: 100%;
+    background: linear-gradient(90deg, #4feab1, #7a7bff);
+    border: none;
+    padding: 14px;
+    border-radius: 14px;
+    margin-top: 18px;
+    font-weight: 700;
+    color: #031018;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .hint {
+    color: #9aa4b3;
+    font-size: 12px;
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h2>Unban WhatsApp</h2>
+
+    <label for="phone">Nomor WhatsApp yang diblokir</label>
+    <input type="text" id="phone" placeholder="+6281234567890" />
+
+    <label for="name">Nama Lengkap</label>
+    <input type="text" id="name" placeholder="Isi nama Anda" />
+
+    <button id="send">KIRIM BANDING</button>
+
+    <div class="hint">
+      Saat tombol ditekan, sistem akan membuka aplikasi email (Gmail atau lainnya) 
+      dengan pesan banding otomatis ke WhatsApp Support.
+    </div>
+  </div>
+
+<script>
+(function(){
+  const sendBtn = document.getElementById('send');
+  const phoneInput = document.getElementById('phone');
+  const nameInput = document.getElementById('name');
+
+  function validatePhone(p){
+    return /^\+62\d{6,15}$/.test(p);
+  }
+
+  sendBtn.addEventListener('click', ()=>{
+    const phone = phoneInput.value.trim();
+    const name = nameInput.value.trim() || "User";
+
+    if(!validatePhone(phone)){
+      return alert('Masukkan nomor dengan format benar, contoh: +6281234567890');
+    }
+
+    const subject = `Appeal WhatsApp Ban - [${phone}]`;
+    const to = "support@whatsapp.com";
+    const body = 
+`To: WhatsApp Support Team
+
+Dear WhatsApp Support,
+
+I am writing to appeal the ban on my WhatsApp account. My phone number is: ${phone}.
+
+I believe my account was banned because it may have been mistakenly flagged for spam activity. I sincerely apologize if I have unintentionally violated WhatsApp's Terms of Service.
+
+This account is very important to me as I use it to communicate with my family, friends, and for work. I rely on it for my daily activities.
+
+I assure you that I have learned from this experience and I will strictly follow WhatsApp's Terms of Service moving forward. I will not engage in any behavior that could be considered spam or abusive.
+
+I kindly request you to review my case and consider reinstating my account. Thank you for your time and understanding.
+
+Sincerely,
+${name}`;
+
+    const mailto = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    
+    // Buka Gmail atau email default
+    try {
+      const intentUrl = `intent:${mailto}#Intent;package=com.google.android.gm;action=android.intent.action.SENDTO;end`;
+      window.location.href = intentUrl;
+      setTimeout(() => window.location.href = mailto, 800);
+    } catch (e) {
+      window.location.href = mailto;
+    }
+  });
+})();
+</script>
+</body>
+</html>
